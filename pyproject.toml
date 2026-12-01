@@ -16,7 +16,7 @@ test = [
     "certifi>=2026.10.19",
 ]
 tools = [
-    "ruff==0.16.9",
+    "ruff==0.17.6",
     "rumdl==0.2.62",
     "mypy==2.3.1",
     "types-PyYAML==6.0.12.20260906",

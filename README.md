@@ -32,7 +32,7 @@ claude plugin marketplace update slack
 claude plugin update slack@slack
 ```
 
-The plugin is also published on the [official Claude marketplace](https://claude.com/plugins/slack), but its updates are experiencing large delays. We recommend the marketplace above until this is resolved:
+The plugin is also published on the [official Claude marketplace](https://claude.com/plugins/slack), where each release arrives about a week later. We recommend the marketplace above to get updates as soon as they ship:
 
 ```text
 /plugin install slack@claude-plugins-official

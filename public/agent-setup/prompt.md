@@ -49,7 +49,7 @@ claude plugin marketplace add slackapi/slack-skills-plugin
 claude plugin install slack@slack
 ```
 
-If `claude plugin list` shows `slack@claude-plugins-official`, uninstall it first. Its updates are experiencing large delays, and both copies stay enabled if both are installed:
+If `claude plugin list` shows `slack@claude-plugins-official`, uninstall it first. It gets each release about a week later, and both copies stay enabled if both are installed:
 
 ```sh
 claude plugin uninstall slack@claude-plugins-official

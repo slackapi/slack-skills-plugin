@@ -39,7 +39,7 @@ jobs:
         with:
           python-version: ${{ env.PY_VERSION }}
       - name: Install Node dependencies
-        run: npm install
+        run: npm ci
       - name: Changesets release
         id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2

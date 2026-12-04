@@ -49,6 +49,8 @@ jobs:
             if [ -n "$next" ]; then
               title="chore: release slack-skills-plugin v${next}"
             fi
+          else
+            echo "::warning::changeset status failed, using the plain release title"
           fi
           echo "title=${title}" >> "$GITHUB_OUTPUT"
       - name: Changesets release

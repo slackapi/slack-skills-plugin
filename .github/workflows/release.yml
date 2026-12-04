@@ -90,8 +90,10 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PUBLISHED_PACKAGES: ${{ steps.changesets.outputs.published-packages }}
         run: |
-          echo "url=$(gh release view --json url -q .url)" >> "$GITHUB_OUTPUT"
-          echo "message=$(echo "$PUBLISHED_PACKAGES" | jq -r '.[] | "\(.name)@\(.version)"' | paste -sd ', ' -)" >> "$GITHUB_OUTPUT"
+          url=$(gh release view --json url -q .url)
+          message=$(jq -r '[.[] | "\(.name)@\(.version)"] | join(", ")' <<< "$PUBLISHED_PACKAGES")
+          echo "url=${url}" >> "$GITHUB_OUTPUT"
+          echo "message=${message}" >> "$GITHUB_OUTPUT"
 
   notify:
     name: Notify

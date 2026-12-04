@@ -23,9 +23,18 @@ jobs:
       published: ${{ steps.changesets.outputs.published }}
       url: ${{ steps.release.outputs.url }}
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
+      - name: Gather credentials
+        id: credentials
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: slack-skills-plugin
+          permission-contents: write
+          permission-pull-requests: write
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
@@ -46,7 +55,7 @@ jobs:
         with:
           commit-message: "chore: release"
           create-github-releases: true
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.credentials.outputs.token }}
           pr-draft: create
           pr-title: "chore: release"
           publish-script: npx changeset publish
@@ -54,7 +63,7 @@ jobs:
       - name: Label and title the release pull request
         if: steps.changesets.outputs.pr-number != ''
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.credentials.outputs.token }}
           PR_NUMBER: ${{ steps.changesets.outputs.pr-number }}
         run: |
           current=$(git show "${GITHUB_SHA}:package.json" | jq -r .version)

@@ -40,7 +40,7 @@ jobs:
         with:
           python-version: ${{ env.PY_VERSION }}
       - name: Install Node dependencies
-        run: npm ci --ignore-scripts
+        run: npm ci --ignore-scripts --verbose
       - name: Decide next version
         id: version
         run: |

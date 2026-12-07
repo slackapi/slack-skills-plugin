@@ -289,9 +289,7 @@ Owners are defined in [`.github/CODEOWNERS`](CODEOWNERS). Any PR to this repo au
 
 ### Dependabot
 
-Dependabot is configured for GitHub Actions dependencies only (daily cadence).
-Patch and minor updates are auto-approved and auto-merged via the
-`.github/workflows/dependencies.yml` workflow.
+Dependabot checks pip, npm and GitHub Actions dependencies daily. It waits 7 days after a release before suggesting an update, except for our own packages (`slack*` on pip, `@slack/*` on npm and `slackapi/*` actions), which update the day they ship. Patch and minor updates are auto-approved and auto-merged via the `.github/workflows/dependencies.yml` workflow.
 
 ### Issue Triage
 

@@ -162,6 +162,7 @@ deploy gates):
   2 of 3 issues · Approved by <@U123> · 10:42". Buttons that stay up after the decision invite
   duplicate clicks. For a declined action, keep the preview but strike it through, followed by the
   outcome: `~Delete the canvas Q3 planning~ Rejected, I won't run it.`
+
 - **Give every request a way to end without an answer.** An agent waiting on approval holds up the
   whole run. Every pending approval should settle exactly once, in one of these ways:
 
@@ -174,8 +175,10 @@ deploy gates):
 
 - **Show the result, not just the decision.** Link to what was created or sent. If an item failed
   after approval, say which one and why.
+
 - **Tell everyone else who saw the request.** In a channel, update the original message rather
   than replying with a new one, so nobody approves something that was already handled.
+
 - **Expire stale requests.** If the decision no longer matters (the deploy window passed, the
   draft was replaced), update the message to say so and remove the buttons. A `response_url` only
   works for 30 minutes (up to 5 uses), so use `chat.update` for decisions that may take longer.

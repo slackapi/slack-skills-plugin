@@ -81,6 +81,7 @@ SLACK_CMD sandbox list --team <team_id>
 **If the developer has no Developer Program account**, `sandbox list` returns nothing useful, because sandboxes belong to the developer program account whose email matches the authenticated user rather than to the workspace. If they say they do have an account, check that the email they are logged in with matches it before sending them to sign up, and log into a workspace under that email if not. Point them at <https://api.slack.com/developer-program/join>, and offer the Free Team path in 3b as a way to start building now rather than waiting on signup.
 
 - **If a sandbox exists**: Show it and confirm they want to use it.
+
 - **If no sandbox exists**: Create one. Ask the developer for a name with AskUserQuestion, then run:
 
   ```bash

@@ -47,17 +47,22 @@ Each `input` block holds one field: a label, an element, and optionally a hint.
 
 - **Every input gets a label that names the value**, in sentence case: "Due date", "Affected
   service". Not a question, and not "Please enter…".
+
 - **Use `hint` for constraints and format** ("Use the service's PagerDuty name"). It stays visible
   below the field. Use `placeholder` only for an example value ("Ex. api-gateway"). Placeholders
   disappear as soon as the user starts typing, so they must never carry instructions the user
   needs.
+
 - **Mark optional fields as `optional: true`** rather than putting "(optional)" in the label.
   Inputs are required by default, so think about each field: if your handler can work without it,
   make it optional.
+
 - **Pre-fill what you already know** with `initial_value`, `initial_option(s)`, `initial_date`,
   `initial_user`, or `initial_conversation`. Reviewing a pre-filled value is faster than typing
   it. For a conversation picker opened from a channel, set `default_to_current_conversation`.
+
 - **Put `focus_on_load` on the first field** the user should fill in (at most one per view).
+
 - **Pick the element that constrains the answer** so you don't have to validate free text:
 
   | The answer is… | Use |

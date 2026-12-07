@@ -135,6 +135,7 @@ Based on the developer's description:
      - `references/human-in-the-loop.md` for approval gates, approving several proposed actions in one message, clarifying choices, and edit-before-send.
    - Check `references/common-patterns.md` if the request matches a common pattern; start from the template instead of building from scratch.
    - Defer reading individual component pages until Step 4, when you build each block's fields.
+
 2. Propose a numbered block outline. For example:
 
    ```text

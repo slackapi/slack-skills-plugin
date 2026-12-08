@@ -21,9 +21,8 @@ jobs:
     timeout-minutes: 10
     environment: changeset
     outputs:
-      message: ${{ steps.release.outputs.message }}
-      published: ${{ steps.changesets.outputs.published }}
-      url: ${{ steps.release.outputs.url }}
+      hasChangesets: ${{ steps.changesets.outputs.has-changesets }}
+      releaseExists: ${{ steps.published.outputs.exists }}
     permissions:
       contents: read
     steps:
@@ -64,16 +63,14 @@ jobs:
           repositories: ${{ github.event.repository.name }}
           permission-contents: write
           permission-pull-requests: write
-      - name: Changesets release
+      - name: Create or update release PR
         id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           commit-message: ${{ steps.version.outputs.title }}
-          create-github-releases: true
           github-token: ${{ steps.credentials.outputs.token }}
           pr-draft: create
           pr-title: ${{ steps.version.outputs.title }}
-          publish-script: npx changeset publish
           version-script: bash scripts/changeset_version.sh
         env:
           npm_config_ignore_scripts: true
@@ -104,6 +101,58 @@ jobs:
             fi
           done
           gh pr edit "$PR_NUMBER" "${args[@]}"
+      - name: Check if publish is needed
+        id: published
+        if: steps.changesets.outputs.has-changesets == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          version=$(jq -r .version package.json)
+          if gh release view "v${version}" &>/dev/null; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+  publish:
+    name: Publish
+    if: needs.release.outputs.hasChangesets == 'false' && needs.release.outputs.releaseExists == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    needs: release
+    environment: publish
+    outputs:
+      message: ${{ steps.release.outputs.message }}
+      published: ${{ steps.changesets.outputs.published }}
+      url: ${{ steps.release.outputs.url }}
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Set up Node ${{ env.NODE_VERSION }}
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+      - name: Install Node dependencies
+        run: npm ci --ignore-scripts --verbose
+      - name: Gather credentials
+        id: credentials
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+      - name: Tag and create GitHub releases
+        id: changesets
+        uses: changesets/action/publish@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
+        with:
+          create-github-releases: true
+          github-token: ${{ steps.credentials.outputs.token }}
       - name: Get publication details
         id: release
         if: steps.changesets.outputs.published == 'true'
@@ -118,10 +167,10 @@ jobs:
 
   notify:
     name: Notify
-    if: needs.release.outputs.published == 'true' && github.repository == 'slackapi/slack-skills-plugin'
+    if: needs.publish.outputs.published == 'true' && github.repository == 'slackapi/slack-skills-plugin'
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    needs: release
+    needs: publish
     permissions:
       contents: read
     steps:
@@ -132,6 +181,6 @@ jobs:
           webhook: ${{ secrets.SLACK_RELEASE_ANNOUNCEMENTS_WEBHOOK_URL }}
           webhook-type: webhook-trigger
           payload: |
-            action_url: "${{ needs.release.outputs.url }}"
-            message: "${{ needs.release.outputs.message }}"
+            action_url: "${{ needs.publish.outputs.url }}"
+            message: "${{ needs.publish.outputs.message }}"
             repository: "${{ github.repository }}"

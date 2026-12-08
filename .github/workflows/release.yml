@@ -19,7 +19,7 @@ jobs:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: release-pr
+    environment: changeset
     outputs:
       message: ${{ steps.release.outputs.message }}
       published: ${{ steps.changesets.outputs.published }}

@@ -16,15 +16,16 @@ env:
 jobs:
   release:
     name: Release
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: changeset
     outputs:
       message: ${{ steps.release.outputs.message }}
       published: ${{ steps.changesets.outputs.published }}
       url: ${{ steps.release.outputs.url }}
     permissions:
-      contents: write
-      pull-requests: write
+      contents: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -39,7 +40,7 @@ jobs:
         with:
           python-version: ${{ env.PY_VERSION }}
       - name: Install Node dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts --verbose
       - name: Decide next version
         id: version
         run: |
@@ -53,21 +54,33 @@ jobs:
             echo "::warning::changeset status failed, using the plain release title"
           fi
           echo "title=${title}" >> "$GITHUB_OUTPUT"
+      - name: Gather credentials
+        id: credentials
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ secrets.GH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.GH_APP_PRIVATE_KEY }}
+          owner: ${{ github.repository_owner }}
+          repositories: ${{ github.event.repository.name }}
+          permission-contents: write
+          permission-pull-requests: write
       - name: Changesets release
         id: changesets
         uses: changesets/action@ae32849d5ba541f9ae29e40e22a623bc13562f51 # v2.1.2
         with:
           commit-message: ${{ steps.version.outputs.title }}
           create-github-releases: true
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          github-token: ${{ steps.credentials.outputs.token }}
           pr-draft: create
           pr-title: ${{ steps.version.outputs.title }}
           publish-script: npx changeset publish
           version-script: bash scripts/changeset_version.sh
+        env:
+          npm_config_ignore_scripts: true
       - name: Label the release pull request
         if: steps.changesets.outputs.pr-number != ''
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ steps.credentials.outputs.token }}
           PR_NUMBER: ${{ steps.changesets.outputs.pr-number }}
         run: |
           current=$(git show "${GITHUB_SHA}:package.json" | jq -r .version)

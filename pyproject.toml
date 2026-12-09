@@ -7,7 +7,7 @@ requires-python = "~=3.15"
 [project.optional-dependencies]
 test = [
     "pytest==9.2.0",
-    "deepeval==4.3.6",
+    "deepeval==4.3.7",
     "google-genai==3.6.1",
     "python-dotenv==1.2.4",
     "pyyaml==6.0.4",

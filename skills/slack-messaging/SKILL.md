@@ -73,6 +73,12 @@ The one thing that does **not** embed in a message: inline images (`![alt](url)`
 - For simple acknowledgments, add an emoji reaction with `slack_add_reaction` instead of a reply message (use `slack_get_reactions` to read existing reactions).
 - When writing announcements, use a clear structure: context, key info, call to action.
 
+## Slack Connect Channels
+
+- The hosted Slack MCP server blocks sending messages and adding reactions in externally shared (Slack Connect) channels. `slack_send_message` fails with `mcp_externally_shared_channel_restricted`, and `slack_add_reaction` fails with `mcp_not_allowed_in_external`.
+- Don't retry the same call. Tell the user the channel is shared with another organization and that Slack blocks this action through MCP, so they need to do it in Slack themselves.
+- Keep the drafted message text, or the emoji you meant to add, in your reply so the user can post it without asking you to rebuild it.
+
 ## Scheduling
 
 - Use `slack_schedule_message` to post later. `post_at` is a Unix timestamp that must be at least 2 minutes in the future and at most 120 days out; the message body uses the same standard markdown as above.

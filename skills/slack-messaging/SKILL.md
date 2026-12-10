@@ -58,6 +58,7 @@ The one thing that does **not** embed in a message: inline images (`![alt](url)`
 - **Keep it short.** Aim for 1-3 short paragraphs (the ~5000-character limit is a ceiling, not a target). If the message is long or structured, consider a Canvas instead.
 - **Use line breaks generously.** Walls of text are hard to read. Separate distinct thoughts with blank lines.
 - **Use bullet points for lists.** Anything with 3+ items should be a list, not a run-on sentence.
+- **End every list with a blank line.** A line written directly after the last list item is joined onto that item. Leave one blank line between a list and whatever follows it.
 - **Bold key information.** Use `**bold**` for names, dates, deadlines, and action items so they stand out when scanning.
 
 ## Thread vs. Channel Etiquette

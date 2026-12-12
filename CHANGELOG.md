@@ -1,5 +1,12 @@
 # slack
 
+## 1.9.1
+
+### Patch Changes
+
+- 743f91e: The `slack-messaging` skill now tells agents to leave a blank line after a list, so a line written right after the last item isn't joined onto it.
+- 0eabc78: Claude Code install instructions now say the official Claude marketplace gets each release about a week later, instead of saying its updates are experiencing large delays. We still recommend Slack's Claude marketplace to get updates as soon as they ship.
+
 ## 1.9.0
 
 ### Minor Changes

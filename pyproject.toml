@@ -19,7 +19,7 @@ tools = [
     "ruff==0.17.6",
     "rumdl==0.3.11",
     "mypy==2.4.1",
-    "types-PyYAML==6.0.12.20261122",
+    "types-PyYAML==6.0.12.20261206",
     "types-Markdown==3.11.4.20261206",
 ]
 

@@ -1,5 +1,11 @@
 # slack
 
+## 1.9.2
+
+### Patch Changes
+
+- 3e0c9d7: Tell agents in the slack-messaging skill that pending scheduled messages don't show up in channel reads, thread reads, or search until they post, so a missing reply isn't taken as never sent or scheduled twice
+
 ## 1.9.1
 
 ### Patch Changes

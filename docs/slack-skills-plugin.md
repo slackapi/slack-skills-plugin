@@ -130,6 +130,7 @@ Most of the skills work on their own, without a connection to the [Slack MCP ser
 | `slack-docs` | Find and read the right Slack developer docs page, so Slack platform answers come from the live docs rather than memory. | _"How does the Events API delivery model work?"_ |
 | `slack-messaging` | Compose well-formatted Slack messages using standard markdown. | _"Draft a release announcement message with a bulleted list of changes."_ |
 | `slack-search` | Search Slack effectively to find messages, files, channels, and people. Requires a Slack MCP Server connection. | _"Find the channel where we discuss the platform roadmap."_ |
+| `slack-user-auth` | Let each user connect their account on another service to your Slack app or agent with [standardized app authentication](/authentication/standardized-auth): the manifest, the Connect modal, the `auth_provider` block, and status reporting. | _"Let users connect their GitHub account to my Slack agent."_ |
 | `test-slack-app` | Run an existing Slack app somewhere safe, like a [developer sandbox](/tools/developer-sandboxes), and get guided, source-specific steps to confirm it works in Slack, including the workflows, functions, and triggers of a Deno Slack SDK app. | _"Help me check that my Slack app actually works."_ |
 
 <div hidden>

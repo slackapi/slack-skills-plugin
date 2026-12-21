@@ -257,6 +257,22 @@ SCENARIOS: list[Scenario] = [
         "prompt": "Help me test that my Slack app actually works",
         "accepted_tools": ["test-slack-app"],
     },
+    {
+        "id": "skill-slack-user-auth-connect-account",
+        "prompt": "Let users connect their GitHub account to my Slack agent from inside Slack",
+        "accepted_tools": ["slack-user-auth"],
+    },
+    {
+        "id": "skill-slack-user-auth-standardized-auth",
+        "prompt": "Add Slack's standardized auth to my Bolt app so users can link their Google account",
+        "accepted_tools": ["slack-user-auth"],
+    },
+    {
+        # The install OAuth for the Slack app itself is not a user connection.
+        "id": "skill-slack-user-auth-vs-app-install-oauth",
+        "prompt": "Set up OAuth so other workspaces can install my Slack app",
+        "accepted_tools": ["slack-docs", "slack-api", "create-slack-app"],
+    },
 ]
 
 

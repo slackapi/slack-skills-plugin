@@ -128,7 +128,7 @@ The plugin connects your AI tool to Slack's hosted [MCP server][slack-mcp-docs]:
 
 ### Skills
 
-Nine skills load on demand to handle messaging tasks and developer workflows:
+Ten skills load on demand to handle messaging tasks and developer workflows:
 
 - [`slack-messaging`](skills/slack-messaging/SKILL.md) - composing well-formatted, effective Slack messages
 - [`slack-search`](skills/slack-search/SKILL.md) - finding messages, files, channels, and people
@@ -139,6 +139,7 @@ Nine skills load on demand to handle messaging tasks and developer workflows:
 - [`test-slack-app`](skills/test-slack-app/SKILL.md) - running an app somewhere safe and confirming it works in Slack, including a Deno Slack SDK app's workflows and triggers
 - [`deploy-slack-app`](skills/deploy-slack-app/SKILL.md) - deploying a Socket Mode app to Railway or Heroku as a separate, always-on Slack app, or a Deno Slack SDK app to Slack with `slack deploy`
 - [`block-kit`](skills/block-kit/SKILL.md) - building and validating [Block Kit][block-kit] layouts
+- [`slack-user-auth`](skills/slack-user-auth/SKILL.md) - letting users connect their accounts on other services to a Slack app with standardized auth
 
 ### Commands
 

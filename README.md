@@ -171,6 +171,7 @@ Once installed, talk to your tool in natural language:
 ## Limitations
 
 - **Workspace admin approval.** Your Slack workspace admin must approve MCP integration before you can authenticate.
+- **Slack Connect channels.** The hosted Slack MCP server blocks sending messages and adding reactions in externally shared (Slack Connect) channels, even when your Slack user can post there. `slack_send_message` fails with `mcp_externally_shared_channel_restricted`, and `slack_add_reaction` fails with `mcp_not_allowed_in_external`. You can still read and search these channels. To post or react, do it in Slack directly.
 
 ## Contributing
 

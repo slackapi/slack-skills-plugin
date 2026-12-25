@@ -10,7 +10,7 @@ test = [
     "deepeval==4.3.7",
     "google-genai==3.11.1",
     "python-dotenv==1.2.4",
-    "pyyaml==6.0.4",
+    "pyyaml==6.0.5",
     "markdown==3.11.4",
     "mcp==2.3.0",
     "certifi>=2026.10.19",

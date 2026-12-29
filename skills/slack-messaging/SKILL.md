@@ -80,6 +80,12 @@ The one thing that does **not** embed in a message: inline images (`![alt](url)`
 - Scheduled messages can't be edited via the API once set — the user manages them from **Drafts & sent** in Slack.
 - Pending scheduled messages don't appear in `slack_read_channel`, `slack_read_thread`, or search until they post, and no MCP tool lists them. Don't treat a missing message as never sent, and if `slack_schedule_message` succeeded, don't schedule it again: tell the user what you scheduled and for when, and ask them to check **Drafts & sent** → **Scheduled** in Slack.
 
+## Slack Connect Channels
+
+- The Slack MCP server blocks write actions, such as `slack_send_message` and `slack_add_reaction`, in channels shared with another organization (Slack Connect). The tool fails with `mcp_externally_shared_channel_restricted` or `mcp_not_allowed_in_external`.
+- Don't retry the call or try another write tool on the same channel. Tell the user the channel is shared outside their organization, so they need to post or react in Slack themselves.
+- Include the full message text, or the emoji you meant to add, in your reply so the user can copy it straight into Slack.
+
 ## Notes
 
 - **Canvas formatting is different.** `slack_create_canvas` uses Canvas-flavored Markdown, a richer dialect than the message tools: headers, tables, checklists, and inline images (`![alt](url)`) all embed, and it also supports user/channel reference cards, callouts, and columns. Do **not** assume the message rules above apply — follow the `slack_create_canvas` tool's own formatting guidance when composing a canvas.

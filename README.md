@@ -171,6 +171,7 @@ Once installed, talk to your tool in natural language:
 ## Limitations
 
 - **Workspace admin approval.** Your Slack workspace admin must approve MCP integration before you can authenticate.
+- **Slack Connect channels.** The Slack MCP server blocks write actions, such as sending a message or adding a reaction, in channels shared with another organization. The tool returns `mcp_externally_shared_channel_restricted` or `mcp_not_allowed_in_external`. Reading and searching these channels still works. To post or react, use Slack directly.
 
 ## Contributing
 

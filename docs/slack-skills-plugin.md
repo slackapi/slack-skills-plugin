@@ -11,6 +11,8 @@ The Slack MCP server is configured automatically when the plugin loads. You'll b
 
 The Slack MCP Server connection is only available when using with Claude Code and Cursor. For Antigravity, Codex, and other coding agents, the plugin installs the skills only. You won't experience an OAuth prompt since it's not connecting to the Slack MCP server. Your tool also won't be able to utilize the `slack-search` skill, as it needs the Slack MCP Server connection to query your workspace.
 
+In channels shared with another organization (Slack Connect), the Slack MCP server can read and search messages but blocks write actions, such as sending a message or adding a reaction. To post or react in those channels, use Slack directly.
+
 ---
 
 ## Installing the plugin

@@ -17,7 +17,7 @@ test = [
 ]
 tools = [
     "ruff==0.17.8",
-    "rumdl==0.4.2",
+    "rumdl==0.4.3",
     "mypy==2.5.0",
     "types-PyYAML==6.0.12.20261220",
     "types-Markdown==3.11.4.20261217",

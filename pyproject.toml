@@ -20,7 +20,7 @@ tools = [
     "rumdl==0.4.3",
     "mypy==2.5.0",
     "types-PyYAML==6.0.12.20261223",
-    "types-Markdown==3.11.4.20261217",
+    "types-Markdown==3.11.4.20261223",
 ]
 
 # This project is installed only to run the test suite; the importable package

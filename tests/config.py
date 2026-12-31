@@ -32,6 +32,7 @@ EXPECTED_SKILLS = (
     "slack-api",
     "slack-cli",
     "slack-docs",
+    "slack-user-auth",
 )
 
 # Gemini judge model. Any env var whose name starts with GEMINI_API_KEY contributes a

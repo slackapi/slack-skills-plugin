@@ -11,7 +11,7 @@ test = [
     "google-genai==3.12.0",
     "python-dotenv==1.2.4",
     "pyyaml==6.0.5",
-    "markdown==3.11.4",
+    "markdown==3.11.5",
     "mcp==2.4.1",
     "certifi>=2026.10.19",
 ]
